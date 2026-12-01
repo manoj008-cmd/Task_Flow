@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskFlow — Cloud-Native Task Manager</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand-mark">TF</div>
+        <div>
+          <h1>TaskFlow</h1>
+          <p class="subtitle">Task Management &amp; DevOps Pipeline Demo</p>
+        </div>
+      </div>
+      <div class="health-pill" id="health-pill" title="GET /health status">
+        <span class="dot"></span>
+        <span id="health-text">Checking health...</span>
+      </div>
+    </header>
+
+    <main class="main-grid">
+      <section class="card form-card">
+        <h2 id="form-heading">Create Task</h2>
+        <form id="task-form">
+          <input type="hidden" id="task-id" />
+
+          <div class="field">
+            <label for="title">Title <span class="required">*</span></label>
+            <input type="text" id="title" name="title" maxlength="200" placeholder="e.g., Write Dockerfile for TaskFlow" required />
+          </div>
+
+          <div class="field">
+            <label for="description">Description</label>
+            <textarea id="description" name="description" rows="3" placeholder="Optional details or acceptance criteria..."></textarea>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="priority">Priority</label>
+              <select id="priority" name="priority">
+                <option value="Low">Low</option>
+                <option value="Medium" selected>Medium</option>
+                <option value="High">High</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="due-date">Due Date</label>
+              <input type="date" id="due-date" name="due_date" />
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary" id="submit-btn">Add Task</button>
+            <button type="button" class="btn btn-secondary hidden" id="cancel-edit-btn">Cancel</button>
+          </div>
+          <p class="form-feedback" id="form-feedback" role="status"></p>
+        </form>
+      </section>
+
+      <section class="card list-card">
+        <div class="list-header">
+          <div>
+            <h2>Tasks <span class="count-badge" id="task-count">0</span></h2>
+          </div>
+          <div class="controls">
+            <input type="search" id="search-input" placeholder="Search tasks..." aria-label="Search tasks" />
+            <select id="filter-priority" aria-label="Filter by priority">
+              <option value="">All Priorities</option>
+              <option value="High">High</option>
+              <option value="Medium">Medium</option>
+              <option value="Low">Low</option>
+            </select>
+            <select id="filter-status" aria-label="Filter by status">
+              <option value="">All Statuses</option>
+              <option value="pending">Pending</option>
+              <option value="completed">Completed</option>
+            </select>
+            <select id="sort-by" aria-label="Sort tasks">
+              <option value="created_at">Newest</option>
+              <option value="due_date">Due Date</option>
+              <option value="priority">Priority</option>
+            </select>
+          </div>
+        </div>
+
+        <ul class="task-list" id="task-list"></ul>
+        <p class="empty-state hidden" id="empty-state">No tasks match the current filters.</p>
+      </section>
+    </main>
+  </div>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
